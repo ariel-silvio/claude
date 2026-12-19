@@ -1,5 +1,5 @@
 {
- "skill": "48b56b1a.4dbf4db2",
+ "skill": "48b56b1a.e3eff78a",
  "harness": "1.1",
  "name": "Best Machine Times",
  "prompt": "Make a Home Screen widget that shows the best time for my dishwasher and washing machine, based on the data we gathered: my real Min Strøm price (spot plus tariffs), the dishwasher's 4.5 h eco cycle that must finish by 06:30, and a washing machine that can run any time, daytime too.",

@@ -24,8 +24,8 @@ const P = (light, dark) => ({ light, dark });
 const { t, second, round, root, ink } = system({ ground: P("#A5DDFE", "#012A3E"), well: P("#7DCFFE", "#003A54"), ink: P("#012333", "#E5F4FE"), gray: P("#012333BF", "#E5F4FEB8"), accent: P("#024E6E", "#85D2FE"), muted: P("#012333B8", "#E5F4FE9E") });
 const BLUE = P("#024E6E", "#85D2FE"), GREEN = P("#06603F", "#7CE6B8"), BASE = P("#01233340", "#E5F4FE40");
 // Washer: about 2 h, any time in the next 24 h. Dishwasher: Eco 4.5 h, start after 20:00 and done by 06:30 (latest start 02:00).
-const MACH = [{ name: "Wash", full: "Washing machine", icon: "washing-machine", slots: 8, col: BLUE },
-  { name: "Dish", full: "Dishwasher", icon: "fork-knife", slots: 18, col: GREEN, night: true }];
+const MACH = [{ name: "Dish", full: "Dishwasher", icon: "fork-knife", slots: 18, col: GREEN, night: true },
+  { name: "Wash", full: "Washing machine", icon: "washing-machine", slots: 8, col: BLUE }];   // dishwasher on top
 const parts = (ctx, ms) => { const o = { time: "", ap: "" };
   for (const { type, value } of formatOf(ctx.locale, { hour: ctx.units.hours === 12 ? "numeric" : "2-digit", minute: "2-digit", hour12: ctx.units.hours === 12, timeZone: ctx.timeZone }).formatToParts(ms)) { if (type === "dayPeriod") o.ap = value.trim(); else if (value.trim()) o.time += value; }
   return o; };
@@ -123,8 +123,8 @@ widget = {
   },
   extraWide: ctx => widget.render(ctx),
   lockScreen: {
-    circular: ctx => { const P_ = plan(ctx); return VStack({ spacing: 0 }, t("Dish", 13, "semibold", { color: "secondary" }), t(P_ ? word(ctx, P_.res[1]) : "\u2026", 15, "bold", { minScale: 0.6 })); },
-    rectangular: ctx => { const P_ = plan(ctx); return VStack({ align: "leading", spacing: 0, ...LEFT }, t("Best start", 15, "semibold"), t("Washer " + (P_ ? word(ctx, P_.res[0]) : "\u2026"), 15, "regular", { minScale: 0.7 }), t("Dishwasher " + (P_ ? word(ctx, P_.res[1]) : "\u2026"), 15, "regular", { minScale: 0.7 })); },
-    inline: ctx => { const P_ = plan(ctx); return Text(P_ ? "Wash " + word(ctx, P_.res[0]) + " \u00B7 Dish " + word(ctx, P_.res[1]) : "Machine start times"); },
+    circular: ctx => { const P_ = plan(ctx); return VStack({ spacing: 0 }, t("Dish", 13, "semibold", { color: "secondary" }), t(P_ ? word(ctx, P_.res[0]) : "\u2026", 15, "bold", { minScale: 0.6 })); },
+    rectangular: ctx => { const P_ = plan(ctx); return VStack({ align: "leading", spacing: 0, ...LEFT }, t("Best start", 15, "semibold"), t("Dishwasher " + (P_ ? word(ctx, P_.res[0]) : "\u2026"), 15, "regular", { minScale: 0.7 }), t("Washer " + (P_ ? word(ctx, P_.res[1]) : "\u2026"), 15, "regular", { minScale: 0.7 })); },
+    inline: ctx => { const P_ = plan(ctx); return Text(P_ ? "Dish " + word(ctx, P_.res[0]) + " \u00B7 Wash " + word(ctx, P_.res[1]) : "Machine start times"); },
   },
 };
