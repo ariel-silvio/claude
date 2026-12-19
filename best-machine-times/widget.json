@@ -1,0 +1,33 @@
+{
+ "skill": "48b56b1a.4dbf4db2",
+ "harness": "1.1",
+ "name": "Best Machine Times",
+ "prompt": "Make a Home Screen widget that shows the best time for my dishwasher and washing machine, based on the data we gathered: my real Min Strøm price (spot plus tariffs), the dishwasher's 4.5 h eco cycle that must finish by 06:30, and a washing machine that can run any time, daytime too.",
+ "look": {
+  "level": 3,
+  "style": "Price tide",
+  "idea": "When to start each machine for the cheapest power",
+  "hero": "the start time of each machine",
+  "archetype": "chart",
+  "palette": "sky blue, deep blue, green",
+  "type": "default, times 28 and 34"
+ },
+ "hosts": [
+  "api.energidataservice.dk"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 60
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 60
+  }
+ ]
+}
